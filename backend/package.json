@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon --exec ts-node src/index.ts",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
     "test": "jest --config test/jest.unit.json --verbose",
     "test:integration": "jest --config test/jest.integration.json --verbose",
     "test:e2e": "jest --config test/jest-e2e.json --verbose",
