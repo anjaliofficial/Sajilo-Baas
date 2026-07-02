@@ -24,6 +24,10 @@ describe("Database (connectToDatabase)", () => {
 
     expect(mongoose.connect).toHaveBeenCalledWith(
       "mongodb://localhost:27017/test-db",
+      {
+        serverSelectionTimeoutMS: 10000,
+        connectTimeoutMS: 10000,
+      },
     );
   });
 
@@ -33,7 +37,9 @@ describe("Database (connectToDatabase)", () => {
 
     await connectToDatabase();
 
-    expect(logSpy).toHaveBeenCalledWith("Connected to MongoDB successfully.");
+    expect(logSpy).toHaveBeenCalledWith(
+      "✅ Connected to MongoDB successfully.",
+    );
     logSpy.mockRestore();
   });
 

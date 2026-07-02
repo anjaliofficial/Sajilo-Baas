@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/app/admin/context/AuthContext";
 import { getDashboardPath } from "@/lib/auth/roles";
+import { getToken } from "@/lib/auth/storage";
 
 const RAW_API_BASE =
     process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5050";
@@ -57,11 +58,13 @@ export default function CustomerBookingsPage() {
         try {
             const url = `/api/bookings/customer/my`;
             console.log("🔍 [BOOKINGS] Fetching from:", url);
+            const token = getToken();
 
             const response = await fetch(url, {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json",
+                    ...(token ? { Authorization: `Bearer ${token}` } : {}),
                 },
                 credentials: "include",
             });

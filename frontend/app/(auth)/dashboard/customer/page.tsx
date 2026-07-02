@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/app/admin/context/AuthContext";
 import { getDashboardPath } from "@/lib/auth/roles";
+import { getToken } from "@/lib/auth/storage";
 
 export default function CustomerDashboard() {
     const { user, loading } = useAuth();
@@ -35,8 +36,10 @@ export default function CustomerDashboard() {
 
     const fetchBookings = async () => {
         try {
+            const token = getToken();
             const response = await fetch("/api/bookings/customer/my", {
                 credentials: "include",
+                headers: token ? { Authorization: `Bearer ${token}` } : undefined,
             });
             if (response.ok) {
                 const data = await response.json();

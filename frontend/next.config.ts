@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    root: process.cwd(),
+  },
   images: {
     remotePatterns: [
       {
@@ -22,10 +25,6 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
-      {
-        source: "/api/notifications/:path*",
-        destination: "http://127.0.0.1:5050/api/notifications/:path*",
-      },
       {
         source: "/uploads/:path*",
         destination: "http://127.0.0.1:5050/uploads/:path*",

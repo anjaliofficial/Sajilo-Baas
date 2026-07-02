@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { toBearerAuthHeader } from "@/lib/auth-header";
 
 const RAW_API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5050";
@@ -7,9 +8,12 @@ const API_BASE = RAW_API_BASE.endsWith("/api")
   : RAW_API_BASE;
 
 export async function GET(req: NextRequest) {
-  const token = req.cookies.get("token")?.value;
+  const authHeader = toBearerAuthHeader(
+    req.cookies.get("token")?.value,
+    req.headers.get("authorization"),
+  );
 
-  if (!token) {
+  if (!authHeader) {
     return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
 
@@ -22,7 +26,7 @@ export async function GET(req: NextRequest) {
       {
         method: "GET",
         headers: {
-          Authorization: `Bearer ${token}`,
+          Authorization: authHeader,
           "Content-Type": "application/json",
         },
       },
